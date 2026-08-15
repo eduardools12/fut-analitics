@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Football Analysis Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">F</span><span>FAS</span></a>
+    <nav>
+      <button class="nav-link active" data-screen="dashboard"><span>▦</span> Visão geral</button>
+      <button class="nav-link" data-screen="projects"><span>◈</span> Projetos</button>
+      <button class="nav-link" data-screen="players"><span>♙</span> Jogadores</button>
+      <button class="nav-link" data-screen="clips"><span>▶</span> Biblioteca</button>
+      <button class="nav-link" data-screen="cards"><span>▣</span> Cards</button>
+    </nav>
+    <div class="sidebar-bottom"><button id="resetData" class="quiet-button">Limpar dados locais</button><small>Football Analysis Studio<br>v1.0 • local workspace</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><p class="eyebrow" id="sectionKicker">WORKSPACE</p><h1 id="sectionTitle">Visão geral</h1></div><div class="top-actions"><span class="storage-dot">Dados salvos localmente</span><button class="primary" id="newProject">+ Novo projeto</button></div></header>
+
+    <section id="dashboard" class="screen active">
+      <div class="metric-grid">
+        <article class="metric"><span>Projetos</span><strong id="projectCount">0</strong><small>em análise</small></article>
+        <article class="metric"><span>Jogadores</span><strong id="playerCount">0</strong><small>mapeados</small></article>
+        <article class="metric"><span>Lances</span><strong id="clipCount">0</strong><small>recortados</small></article>
+        <article class="metric"><span>Marcações</span><strong id="annotationCount">0</strong><small>na timeline</small></article>
+      </div>
+      <div class="split-section"><div><div class="section-heading"><h2>Projetos recentes</h2><button class="text-button" data-go="projects">Ver todos</button></div><div id="recentProjects" class="project-list"></div></div>
+      <aside class="brief"><p class="eyebrow">COMEÇAR UMA ANÁLISE</p><h2>Transforme jogo em evidência.</h2><p>Envie uma partida, marque momentos-chave e conecte lances aos jogadores observados.</p><button class="primary full" id="startAnalysis">Criar projeto</button></aside></div>
+    </section>
+
+    <section id="projects" class="screen"><div class="section-heading"><div><h2>Projetos</h2><p>Organize partidas, relatórios e sessões de scouting.</p></div><button class="primary" id="newProject2">+ Novo projeto</button></div><div id="projectsGrid" class="projects-grid"></div></section>
+
+    <section id="players" class="screen"><div class="section-heading"><div><h2>Base de jogadores</h2><p>Perfis e observações conectados aos seus lances.</p></div><button class="primary" id="newPlayer">+ Adicionar jogador</button></div><div class="filter-row"><input id="playerSearch" type="search" placeholder="Buscar jogador, posição ou clube"></div><div id="playersGrid" class="players-grid"></div></section>
+
+    <section id="clips" class="screen"><div class="section-heading"><div><h2>Biblioteca de lances</h2><p>Todos os recortes criados nas suas análises.</p></div></div><div id="clipsGrid" class="clips-grid"></div></section>
+
+    <section id="cards" class="screen"><div class="section-heading"><div><h2>Cards de análise</h2><p>Crie peças visuais prontas para compartilhar.</p></div><button class="primary" id="openCardMaker">+ Novo card</button></div><div id="cardsGrid" class="cards-grid"></div></section>
+
+    <section id="editor" class="screen editor-screen">
+      <div class="editor-head"><button class="back-button" data-go="projects">← Projetos</button><div><p class="eyebrow">ANÁLISE DE VÍDEO</p><h2 id="editorProjectName">Projeto</h2></div><div class="editor-head-actions"><label class="upload-button">Substituir vídeo<input id="videoInput" type="file" accept="video/*" hidden></label><button class="primary" id="saveClip">+ Criar lance</button></div></div>
+      <div class="editor-layout"><section class="video-panel"><div id="videoStage" class="video-stage"><video id="video" controls></video><div id="drawingLayer" class="drawing-layer"></div><div id="videoPlaceholder" class="video-placeholder"><strong>Nenhum vídeo carregado</strong><span>Envie um arquivo de vídeo para iniciar a análise.</span><label class="primary upload-button">Selecionar vídeo<input id="videoInputEmpty" type="file" accept="video/*" hidden></label></div></div>
+        <div class="timeline-panel"><div class="time-row"><span id="currentTime">00:00</span><span id="duration">00:00</span></div><div class="timeline"><div id="rangeFill" class="range-fill"></div><input id="clipStart" type="range" min="0" max="100" value="0"><input id="clipEnd" type="range" min="0" max="100" value="100"><input id="playhead" type="range" min="0" max="100" value="0"></div><div class="clip-controls"><label>Início <output id="clipStartOut">00:00</output></label><label>Fim <output id="clipEndOut">00:00</output></label><button id="setIn">Definir entrada</button><button id="setOut">Definir saída</button></div></div>
+      </section>
+      <aside class="tool-panel"><div class="tool-section"><p class="eyebrow">FERRAMENTAS</p><div class="tool-buttons"><button class="tool active" data-tool="arrow">↗<span>Seta</span></button><button class="tool" data-tool="circle">◯<span>Círculo</span></button><button class="tool" data-tool="line">╱<span>Linha</span></button><button class="tool" data-tool="text">T<span>Texto</span></button></div><div class="color-row"><button class="color active" data-color="#f4d35e" style="--c:#f4d35e"></button><button class="color" data-color="#e85d4a" style="--c:#e85d4a"></button><button class="color" data-color="#49b3a7" style="--c:#49b3a7"></button><button class="color" data-color="#ffffff" style="--c:#fff"></button></div></div>
+      <div class="tool-section"><div class="section-heading mini"><h3>Marcações</h3><span id="annotationBadge" class="count-badge">0</span></div><div id="annotationList" class="annotation-list"></div></div>
+      <div class="tool-section"><label class="field-label">Observação do lance<textarea id="clipNote" placeholder="Ex.: acelera após recuperar a segunda bola…"></textarea></label><label class="field-label">Associar jogador<select id="clipPlayer"><option value="">Sem jogador associado</option></select></label></div></aside></div>
+    </section>
+  </main>
+
+  <dialog id="projectDialog"><form method="dialog" id="projectForm" class="modal"><div class="modal-title"><h2>Novo projeto</h2><button value="cancel" class="icon-close">×</button></div><label>Nome do projeto<input required name="name" placeholder="Ex.: Scout — Flamengo x Palmeiras"></label><div class="two-cols"><label>Competição<input name="competition" placeholder="Brasileirão Série A"></label><label>Data<input name="date" type="date"></label></div><label>Contexto / objetivo<textarea name="description" placeholder="O que você quer observar nesta partida?"></textarea></label><button class="primary full" value="default">Criar projeto</button></form></dialog>
+  <dialog id="playerDialog"><form method="dialog" id="playerForm" class="modal"><div class="modal-title"><h2>Adicionar jogador</h2><button value="cancel" class="icon-close">×</button></div><label>Nome completo<input required name="name" placeholder="Nome do jogador"></label><div class="two-cols"><label>Posição<input name="position" placeholder="Ex.: Meia ofensivo"></label><label>Clube<input name="club" placeholder="Clube atual"></label></div><div class="two-cols"><label>Idade<input type="number" name="age" min="14" max="50" placeholder="22"></label><label>Pé dominante<select name="foot"><option>Direito</option><option>Esquerdo</option><option>Ambidestro</option></select></label></div><label>Resumo técnico<textarea name="summary" placeholder="Pontos fortes, perfil e contexto."></textarea></label><button class="primary full" value="default">Salvar jogador</button></form></dialog>
+  <dialog id="clipDialog"><form method="dialog" id="clipForm" class="modal"><div class="modal-title"><h2>Criar lance</h2><button value="cancel" class="icon-close">×</button></div><label>Título do lance<input required name="title" placeholder="Ex.: Ruptura entre linhas"></label><div class="two-cols"><label>Categoria<select name="category"><option>Construção</option><option>Criação</option><option>Finalização</option><option>Defensivo</option><option>Transição</option></select></label><label>Momento<span id="clipMoment" class="static-field">00:00 — 00:00</span></label></div><label>Nota<textarea name="note" id="clipDialogNote"></textarea></label><button class="primary full" value="default">Salvar na biblioteca</button></form></dialog>
+  <dialog id="cardDialog"><form method="dialog" id="cardForm" class="modal"><div class="modal-title"><h2>Criar card</h2><button value="cancel" class="icon-close">×</button></div><label>Jogador<select required name="player" id="cardPlayer"></select></label><label>Título do card<input required name="title" value="RELATÓRIO DE SCOUTING"></label><label>Destaque<input name="headline" placeholder="Ex.: Volume e agressividade na pressão"></label><label>Texto de apoio<textarea name="body" placeholder="Síntese curta da análise."></textarea></label><button class="primary full" value="default">Gerar card</button></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
