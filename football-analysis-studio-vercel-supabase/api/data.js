@@ -3,8 +3,8 @@ const { createClient } = require('@supabase/supabase-js');
 const EMPTY_DATA = { projects: [], players: [], clips: [], cards: [] };
 
 function database() {
-  const url = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.https://aawhyedjmyebspozreub.supabase.co;
+  const serviceRoleKey = process.env.sb_secret_AH3B5Hc820teI09MJShyhA_h_vwJoXz;
   if (!url || !serviceRoleKey) throw new Error('As variáveis SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY precisam estar configuradas.');
   return createClient(url, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
